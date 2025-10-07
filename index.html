@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Barikany – Official</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google Fonts & FontAwesome Pro Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #ffd700;
+            --accent: #fa457a;
+            --bg-main: #18182e;
+            --glass: rgba(30,32,64,0.83);
+            --text: #fffbe9;
+            --heading: #ffd700;
+            --border: #ffd70022;
+        }
+        html, body { margin: 0; padding: 0; height: 100%; }
+        body {
+            min-height: 100vh;
+            font-family: 'Manrope', Arial, sans-serif;
+            color: var(--text);
+            background: linear-gradient(135deg,#16172c 40%,#ffb61e33 100%);
+            position: relative;
+        }
+        body::before {
+            content: "";
+            position: fixed;
+            top:0; left:0; right:0; bottom:0;
+            z-index: -2;
+            background: linear-gradient(120deg, #11111f 33%, #ffd70080 100%);
+            background-size: 250% 250%;
+            filter: blur(40px);
+            animation: moveBg 19s alternate infinite linear;
+        }
+        @keyframes moveBg {
+            0%{background-position:0% 100%}
+            36%{background-position:100% 50%}
+            55%{background-position:50% 70%}
+            100%{background-position:100% 0%}
+        }
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 64px 10vw 34px 10vw;
+            position: relative;
+        }
+        .hero .avatar {
+            width: 110px; height: 110px;
+            border-radius: 50%;
+            box-shadow: 0 7px 33px #ffd70057;
+            object-fit: cover;
+            margin-bottom: 16px;
+            border: 4px solid var(--primary);
+            background: #222;
+        }
+        .hero h1 {
+            font-family: 'Russo One', Arial, sans-serif;
+            color: var(--heading);
+            letter-spacing: 2.7px;
+            font-size: 2.9rem;
+            margin: 0 0 5px 0;
+            text-shadow: 0 7px 32px #000a;
+        }
+        .hero .intro {
+            font-size: 1.27rem;
+            color: #fae29f;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+            margin-bottom: 14px;
+            animation: fadeInText 2.3s cubic-bezier(.5,.55,.27,1.17);
+        }
+        @keyframes fadeInText {0%{opacity:0;letter-spacing:3px;}100%{opacity:1;letter-spacing:1.7px;}}
+        .cta-btn {
+            margin-top: 12px;
+            background: linear-gradient(90deg, var(--primary) 60%, var(--accent) 100%);
+            color: #191924;
+            font-weight: bold;
+            font-size: 1.14em;
+            letter-spacing: 0.8px;
+            padding: 14px 38px;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 18px #ffd7002a;
+            transition: background 0.19s, transform 0.17s;
+        }
+        .cta-btn:hover {
+            background: linear-gradient(90deg, var(--accent), var(--primary) 89%);
+            color: #fffde1;
+            transform: scale(1.06);
+        }
+        .socials {
+            margin: 23px 0 0 0;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+        .socials a {
+            background: rgba(72,72,136,.06);
+            padding: 12px;
+            border-radius: 50%;
+            font-size: 1.6em;
+            color: var(--primary);
+            transition: box-shadow .2s, color .18s, background .2s;
+            border: 2px solid var(--border);
+            box-shadow: 0 2px 8px #ffd70055;
+        }
+        .socials a:hover {
+            color: #18152c;
+            background: var(--primary);
+            box-shadow: 0 4px 24px #ffd700a0;
+        }
+        .main-panel {
+            max-width: 960px;
+            background: var(--glass);
+            margin: 3vw auto 0 auto;
+            border-radius: 22px;
+            box-shadow: 0 10px 40px #ffd70022;
+            padding: 43px 5vw 28px 5vw;
+            position: relative;
+            border: 2.8px solid var(--border);
+        }
+        .section-title {
+            color: var(--primary);
+            font-family: 'Russo One', Arial, sans-serif;
+            font-size: 1.32em;
+            margin: 40px 0 19px 0;
+            border-bottom: 2px solid #ffd70033;
+            display: inline-block;
+            padding-bottom: 4px;
+            letter-spacing:1px;
+        }
+        .songs-flex {
+            display: flex;
+            gap: 32px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 0 0 35px 0;
+        }
+        .song-card {
+            flex: 1 1 260px;
+            max-width: 350px;
+            min-width: 240px;
+            background: #1f1f37bb;
+            border-radius: 18px;
+            color: var(--primary);
+            margin-bottom:14px;
+            padding: 20px 21px 16px 21px;
+            box-shadow: 0 2px 14px #ffd7001b;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: box-shadow .18s, transform .2s;
+            border: 1.5px solid #ffd7003c;
+        }
+        .song-card:hover {
+            transform: translateY(-5px) scale(1.035);
+            box-shadow: 0 8px 30px #ffd70037;
+            background: #2c2c49ee;
+        }
+        .song-thumb {
+            border-radius: 12px;
+            width: 92%;
+            aspect-ratio: 16/9;
+            box-shadow: 0 2px 15px #ffd70022;
+            object-fit: cover;
+            margin-bottom: 14px;
+            cursor: pointer;
+            transition: outline 0.15s, box-shadow 0.18s;
+        }
+        .play-btn {
+            margin-bottom: 10px;
+            font-size: 2.18em;
+            background: linear-gradient(var(--accent), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: var(--primary);
+            transition: color 0.19s;
+            cursor: pointer;
+        }
+        .song-title {
+            font-size: 1.11em;
+            font-weight: 800;
+            text-align: center;
+            color: var(--primary);
+            margin: 0;
+        }
+        .song-link {
+            color: #c0a52a;
+            text-decoration: underline dotted;
+            margin-top: 3px;
+            font-size: 94%;
+            transition: color .16s;
+        }
+        .song-link:hover { color: #ffd700; }
+        .gallery-flex {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 22px;
+            margin-top: 7px;
+        }
+        .gallery-thumb {
+            border-radius: 14px;
+            width: 180px;
+            height: 110px;
+            object-fit: cover;
+            box-shadow: 0 2px 14px #ffd70022;
+            transition: box-shadow 0.17s, transform 0.18s;
+            cursor: pointer;
+        }
+        .gallery-thumb:hover {
+            box-shadow: 0 6px 25px #ffd70081;
+            transform: scale(1.04) rotate(-3deg);
+        }
+        input[type=checkbox].modal-trigger { display:none;}
+        .gallery-modal {
+            display: none;
+            position: fixed; left:0; top:0; width:100vw; height:100vh; z-index:1000;
+            background: rgba(15,17,28,0.91);
+            align-items: center; justify-content: center;
+            animation: fadeIn 0.5s;
+        }
+        @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+        .modal-img {
+            max-width: 92vw;
+            max-height: 90vh;
+            border-radius: 22px;
+            box-shadow: 0 10px 44px #ffd70068;
+        }
+        .modal-close {
+            position: absolute; 
+            top:11%; right:5vw;
+            font-size: 2.3em;
+            color: #ffd700;
+            background: #1f1f377a;
+            border-radius: 50%;
+            padding: 4px 16px;
+            cursor: pointer;
+            z-index:1005;
+        }
+        input[type=checkbox]:checked + .gallery-modal { display: flex; }
+        footer {
+            margin-top: 62px;
+            text-align: center;
+            font-size: 16px;
+            color: #e0dbc0;
+            letter-spacing: 1px;
+        }
+        @media(max-width:1000px){.main-panel,.hero{padding-left:2vw;padding-right:2vw;}}
+        @media (max-width:700px) {
+            .main-panel { padding: 19px 6px;}
+            .section-title {margin:28px 0 14px 0;}
+            .gallery-flex,.songs-flex{gap:12px;}
+        }
+        .theme-toggle {
+            position: fixed;
+            left: 10px; top: 10px;
+            z-index: 2002;
+            background: #ffd700;
+            color: #191924;
+            border-radius: 50%;
+            padding: 11px 13px;
+            font-size: 1.32em;
+            box-shadow: 0 2px 8px #ffd70055;
+            cursor: pointer;
+            transition: filter .14s;
+        }
+        .theme-toggle:hover { filter: brightness(0.96);}
+    </style>
+</head>
+<body>
+    <div class="theme-toggle" title="Coming Soon: Light/Dark Mode"><i class="fa-regular fa-sun"></i></div>
+    <section class="hero">
+        <img src="E:\bari.jpg" alt="Barikany Avatar" class="avatar">
+        <h1>Barikany</h1>
+        <div class="intro">Epic flow, new sound. The future of rap starts here!</div>
+        <a class="cta-btn" href="https://www.youtube.com/@BariKany" target="_blank">Listen on YouTube</a>
+        <div class="socials">
+            <a href="https://www.youtube.com/@BariKany" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="https://instagram.com/barikany_ey" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://tiktok.com/@barikany.ey" target="_blank" title="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
+    </section>
+    <div class="main-panel">
+        <div class="section-title">Top Songs</div>
+        <div class="songs-flex">
+            <div class="song-card">
+                <a href="https://www.youtube.com/watch?v=fiRW_u2Jj2s" target="_blank">
+                    <img src="https://img.youtube.com/vi/fiRW_u2Jj2s/maxresdefault.jpg" class="song-thumb" alt="2 pills - Barikany">
+                </a>
+                <a href="https://www.youtube.com/watch?v=fiRW_u2Jj2s" target="_blank" class="play-btn"><i class="fa-solid fa-play-circle"></i></a>
+                <div class="song-title">2 pills <span style="color:#fff59d">(Spoken Word & Acoustic radio)</span></div>
+                <a href="https://www.youtube.com/watch?v=fiRW_u2Jj2s" class="song-link" target="_blank">Play on YouTube</a>
+            </div>
+            <div class="song-card">
+                <a href="https://www.youtube.com/watch?v=i_GHpZvUm84" target="_blank">
+                    <img src="https://img.youtube.com/vi/i_GHpZvUm84/maxresdefault.jpg" class="song-thumb" alt="The Night! - Barikany">
+                </a>
+                <a href="https://www.youtube.com/watch?v=i_GHpZvUm84" target="_blank" class="play-btn"><i class="fa-solid fa-play-circle"></i></a>
+                <div class="song-title">The Night!</div>
+                <a href="https://www.youtube.com/watch?v=i_GHpZvUm84" class="song-link" target="_blank">Play on YouTube</a>
+            </div>
+        </div>
+        <div class="section-title">Gallery</div>
+        <div class="gallery-flex">
+            <label style="display:inline;">
+                <input type="checkbox" class="modal-trigger">
+                <img src="https://img.youtube.com/vi/fiRW_u2Jj2s/hqdefault.jpg" class="gallery-thumb" alt="2 pills - Barikany">
+                <div class="gallery-modal">
+                    <span class="modal-close" onclick="this.parentNode.previousElementSibling.checked=false;"><i class="fa-solid fa-xmark"></i></span>
+                    <img src="https://img.youtube.com/vi/fiRW_u2Jj2s/maxresdefault.jpg" class="modal-img" alt="2 pills large">
+                </div>
+            </label>
+            <label style="display:inline;">
+                <input type="checkbox" class="modal-trigger">
+                <img src="https://img.youtube.com/vi/i_GHpZvUm84/hqdefault.jpg" class="gallery-thumb" alt="The Night! - Barikany">
+                <div class="gallery-modal">
+                    <span class="modal-close" onclick="this.parentNode.previousElementSibling.checked=false;"><i class="fa-solid fa-xmark"></i></span>
+                    <img src="https://img.youtube.com/vi/i_GHpZvUm84/maxresdefault.jpg" class="modal-img" alt="The Night! large">
+                </div>
+            </label>
+        </div>
+    </div>
+    <footer>
+        &copy; 2025 Barikany. Designed with <span style="color:#fa457a;">♥</span>
+    </footer>
+</body>
+</html>
